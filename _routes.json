@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/_historical/*", "/_next-push/*", "/_future/*", "/scripts/*", "/CLAUDE.md", "/claude.md", "/README.txt", "/readme.txt", "/README.md", "/_config.yml"],
+  "exclude": []
+}

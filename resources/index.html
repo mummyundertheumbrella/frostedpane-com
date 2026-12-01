@@ -111,11 +111,20 @@
     .wrap{ margin:0; max-width:none; padding:calc(50vw + 12px) 20px 64px; }
   }
 </style>
+<style>
+/* Mascot action shots */
+.craft-mascot{ float:right; width:190px; height:auto; margin:0 0 12px 20px; }
+.person.open .open-mascot{ flex:0 0 88px; width:88px; height:auto; align-self:center; }
+.slot.slot-row{ display:flex; align-items:center; gap:16px; }
+.slot.slot-row .slot-mascot{ flex:0 0 auto; width:84px; height:auto; }
+@media (max-width:600px){ .craft-mascot{ width:120px; } .person.open .open-mascot{ flex-basis:64px; width:64px; } .slot.slot-row .slot-mascot{ width:60px; } }
+</style>
 </head>
 <body>
 <main class="page">
   <div class="wrap">
     <div class="eyebrow">Frosted Pane Press</div>
+    <img class="craft-mascot" src="/assets/mascot/mascot-craft.webp?v=20261130" alt="The Mummy Under the Umbrella mascot writing in a notebook beside a frosted window" width="190" decoding="async">
     <h1>Resources</h1>
     <figure class="quote">
       <blockquote><p>Something there is that doesn’t love a wall.</p></blockquote>
@@ -161,7 +170,7 @@
           </div>
         </div>
         <div class="person open">
-          <div class="avatar" aria-hidden="true">+</div>
+          <img class="open-mascot" src="/assets/mascot/mascot-open-frame.webp?v=20261130" alt="Mascot pointing to an empty frame: this contributor spot is open" width="88" loading="lazy" decoding="async">
           <div>
             <h4>This spot&rsquo;s open</h4>
             <p class="bio">Do you have a tool or service that you highly recommend? Let us know so we can add it. If we add it, we'll list you as a contributor as a thank-you for supporting other indie artists. Recommending your own product or service? That's a sponsorship (see options below). <em>*No anonymous suggestions will be considered.</em></p>
@@ -173,7 +182,7 @@
 
     <section>
       <div class="label brass">Sponsors — 0 / 3 filled</div>
-      <p class="slot">Sponsors accepted. Sponsored tools are listed as sponsors in their description to avoid confusion. Sponsorship buys placement, never our recommendation.</p>
+      <div class="slot slot-row"><img class="slot-mascot" src="/assets/mascot/mascot-sign-blank.webp?v=20261130" alt="Mascot holding a blank sign: this sponsor spot is open" width="84" loading="lazy" decoding="async"><p style="margin:0">Sponsors accepted. Sponsored tools are listed as sponsors in their description to avoid confusion. Sponsorship buys placement, never our recommendation.</p></div>
     </section>
 
     <section class="help">

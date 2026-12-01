@@ -1,0 +1,5 @@
+# Keeps internal files off the site if GitHub Pages ever serves this repo.
+exclude:
+  - CLAUDE.md
+  - scripts
+  - functions
