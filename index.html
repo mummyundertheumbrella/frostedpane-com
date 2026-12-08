@@ -324,9 +324,11 @@
   function load(i){ if (audio.dataset.i !== String(i) || !audio.src){ audio.src = BOOKS[i].src; audio.dataset.i = i; } }
   async function play(i, t, m){
     mode = m; cur = i; load(i);
+    // Start playing right away (the audio is set to load nothing until asked, so waiting for it first never ends),
+    // then jump to the broadcast's place as soon as the file reports its length.
+    const seek = () => { audio.currentTime = Math.min(t, (audio.duration || BOOKS[i].len) - 0.5); };
     try {
-      if (audio.readyState < 1) await new Promise(r => audio.addEventListener('loadedmetadata', r, { once:true }));
-      audio.currentTime = Math.min(t, (audio.duration || BOOKS[i].len) - 0.5);
+      if (audio.readyState >= 1) seek(); else audio.addEventListener('loadedmetadata', seek, { once:true });
       await audio.play();
     } catch(e){ mode = 'off'; $('status').textContent = 'Press Tune in to play'; }
     render();
