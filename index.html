@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frosted Pane Press — The Bookshelf</title>
-<meta name="description" content="The Frosted Pane Press bookshelf: every title and what's coming next.">
+<meta name="description" content="The Frosted Pane Press bookshelf: every title, what's coming next, and Frosted Pane Radio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;700&family=Karla:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,6 +23,8 @@
     --rule:rgba(255,246,232,0.18);
     --rule-strong:rgba(255,246,232,0.45);
     --brass:#D9A441;
+    --onair:#B3261E;
+    --onair-glow:#E8604C;
     --display:Eczar,Georgia,serif;
     --body:Karla,system-ui,sans-serif;
     --mono:'IBM Plex Mono',ui-monospace,monospace;
@@ -134,9 +136,90 @@
     .page::after{ display:none; }
     .wrap{ margin:0; max-width:none; padding:calc(50vw + 12px) 20px 64px; }
   }
+
+  /* Frosted Pane Radio: red on-air strip pinned on top, Listen on each book, the radio set under the shelf. */
+  .strip{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; width:100%; min-height:40px; padding:8px 16px;
+    background:var(--onair); color:var(--ink); font:500 12px var(--mono); letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
+  .strip:focus-visible{ outline:2px solid var(--ink); outline-offset:-4px; }
+  .strip .tag{ flex:none; display:inline-flex; align-items:center; gap:8px; }
+  .strip .tag i{ width:8px; height:8px; border-radius:50%; background:var(--ink); animation:pulse-w 1.8s ease-out infinite; }
+  @keyframes pulse-w{ 0%{ box-shadow:0 0 0 0 rgba(255,246,232,.7); } 100%{ box-shadow:0 0 0 7px rgba(255,246,232,0); } }
+  .ticker{ flex:1; min-width:0; overflow:hidden; white-space:nowrap; -webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent); mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent); }
+  .ticker span{ display:inline-block; padding-left:100%; animation:crawl 28s linear infinite; }
+  @keyframes crawl{ to{ transform:translateX(-100%); } }
+  .strip .go{ flex:none; color:var(--ink-dim); }
+  .strip:hover .go{ color:var(--ink); }
+
+  .book{ transition:border-color .3s; }
+  .book.airing{ border-color:color-mix(in srgb, var(--onair-glow) 70%, transparent); }
+  .rowlinks{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+  .listen{ display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1.5px solid var(--rule-strong); border-radius:999px; background:transparent; color:var(--ink); font:500 13px var(--body); cursor:pointer; }
+  .listen:hover{ border-color:var(--ink); }
+  .listen:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  .listen::before{ content:''; border-left:8px solid currentColor; border-top:5px solid transparent; border-bottom:5px solid transparent; }
+  .listen[aria-pressed="true"]{ border-color:var(--brass); color:var(--brass); }
+  .airnote{ font:500 10.5px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--onair-glow); }
+
+  .radio{ scroll-margin-top:72px; }
+  .set{ border:1px solid var(--rule); border-radius:6px; overflow:hidden; background:color-mix(in srgb, var(--artbg) 70%, transparent); }
+  .dial{ position:relative; isolation:isolate; display:grid; grid-template-columns:96px minmax(0,1fr); gap:20px; align-items:center; padding:22px; background:linear-gradient(135deg, color-mix(in srgb, var(--tint) 92%, #000), color-mix(in srgb, var(--tint) 55%, #000)); }
+  .gauze{ position:absolute; inset:-20%; z-index:-1; opacity:.35; pointer-events:none;
+    background:
+      repeating-linear-gradient(12deg, rgba(255,246,232,.06) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(-9deg, rgba(255,246,232,.05) 0 1px, transparent 1px 9px),
+      radial-gradient(60% 80% at 20% 30%, rgba(217,164,65,.25), transparent 70%); }
+  .set.on .gauze{ animation:drift 24s linear infinite alternate; }
+  @keyframes drift{ to{ transform:translate(6%,4%) rotate(1.5deg); } }
+  .dial-art,.dial-art img{ width:96px; display:block; }
+  .dial-art img{ height:auto; box-shadow:0 10px 24px rgba(0,0,0,.45); }
+  .dial-text{ min-width:0; }
+  .station{ display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-dim); margin:0 0 8px; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:var(--ink-faint); flex:none; }
+  .set.on .dot{ background:var(--onair-glow); animation:pulse 1.8s ease-out infinite; }
+  @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(232,96,76,.6); } 100%{ box-shadow:0 0 0 8px rgba(232,96,76,0); } }
+  .dial h3{ font-family:var(--display); font-weight:700; font-size:30px; line-height:1; margin:0 0 6px; }
+  .now-sub{ font-size:14px; color:var(--ink-dim); margin:0; }
+  .controls{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 16px; padding:18px 22px; border-top:1px solid var(--rule); }
+  .tune{ display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 20px; border:0; border-radius:999px; background:var(--brass); color:#1E0805; font:500 15px var(--body); cursor:pointer; }
+  .tune:hover{ filter:brightness(1.08); }
+  .tune:focus-visible,.live:focus-visible,.pl-item:focus-visible,.popout:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+  .tune-ico{ width:0; height:0; border-left:11px solid currentColor; border-top:7px solid transparent; border-bottom:7px solid transparent; }
+  .set.on .tune-ico{ width:11px; height:13px; border:0; background:linear-gradient(90deg,currentColor 0 35%,transparent 35% 65%,currentColor 65%); }
+  .track{ flex:1 1 180px; min-width:0; }
+  .bar{ height:4px; border-radius:2px; background:var(--rule); overflow:hidden; }
+  .bar span{ display:block; height:100%; width:0; background:var(--ink-dim); }
+  .times{ display:flex; justify-content:space-between; margin-top:6px; font-family:var(--mono); font-size:11px; color:var(--ink-faint); font-variant-numeric:tabular-nums; }
+  .live{ min-height:44px; padding:0 16px; border:1.5px solid var(--onair-glow); border-radius:999px; background:transparent; color:var(--ink); font:500 14px var(--body); cursor:pointer; }
+  .popout{ display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border:1.5px solid var(--rule-strong); border-radius:999px; color:var(--ink-dim); text-decoration:none; font:500 14px var(--body); }
+  .popout:hover{ color:var(--ink); border-color:var(--ink); }
+  .playlist{ list-style:none; margin:0; padding:6px 22px 18px; border-top:1px solid var(--rule); }
+  .playlist li{ border-bottom:1px solid var(--rule); }
+  .playlist li:last-child{ border-bottom:0; }
+  .pl-item{ width:100%; text-align:left; display:grid; gap:2px; min-height:44px; padding:12px 0; border:0; background:transparent; color:var(--ink); cursor:pointer; }
+  .pl-title{ font-family:var(--display); font-weight:500; font-size:18px; }
+  .pl-meta{ font-size:13px; color:var(--ink-faint); font-variant-numeric:tabular-nums; }
+  .pl-item:hover .pl-title{ text-decoration:underline; text-underline-offset:3px; }
+  .pl-item[data-state="air"] .pl-meta::after{ content:" · on the air now"; color:var(--onair-glow); }
+  .pl-item[data-state="you"] .pl-meta::after{ content:" · you're listening"; color:var(--brass); }
+  .pl-open{ padding:12px 0; font-style:italic; font-size:14px; color:var(--ink-faint); }
+  .radio .footnote{ margin:12px 0 0; }
+  @media (max-width:520px){
+    .dial{ grid-template-columns:72px minmax(0,1fr); gap:14px; padding:18px; } .dial-art,.dial-art img{ width:72px; } .dial h3{ font-size:24px; }
+    .controls,.playlist{ padding-left:18px; padding-right:18px; }
+    .strip .go{ display:none; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .set.on .gauze,.set.on .dot,.strip .tag i{ animation:none; }
+    .ticker span{ animation:none; padding-left:0; }
+  }
 </style>
 </head>
 <body>
+<a class="strip" id="strip" href="#radio" aria-label="On the air now. Go to Frosted Pane Radio">
+  <span class="tag"><i aria-hidden="true"></i>On air</span>
+  <span class="ticker"><span id="ticker">Now playing on Frosted Pane Radio · Days by Alex Thane · Chapters 1–4, dramatized</span></span>
+  <span class="go" aria-hidden="true">Listen ↓</span>
+</a>
 <main class="page">
   <div class="wrap">
     <img class="logo" src="/assets/frosted-pane-press.png" alt="">
@@ -146,7 +229,7 @@
 
     <section>
       <div class="label">On the shelf</div>
-      <article class="book">
+      <article class="book" id="book-days">
         <img src="/assets/days-cover.jpg" alt="Days by Alex Thane — book cover">
         <div>
           <h3>Days</h3>
@@ -157,10 +240,41 @@
             <a href="https://www.barnesandnoble.com/w/days-alex-thane/1151130361?ean=9781972681275" target="_blank" rel="noopener">Barnes &amp; Noble</a>
             <a href="https://www.kobo.com/us/en/ebook/days-44" target="_blank" rel="noopener">Kobo</a>
           </div>
-          <a class="authorlink" href="https://alexthane.com" target="_blank" rel="noopener">Author page · alexthane.com →</a>
+          <div class="rowlinks">
+            <button class="listen" type="button" data-i="0" aria-pressed="false">Listen to the excerpt</button>
+            <span class="airnote" data-air="0" hidden>On the air now</span>
+            <a class="authorlink" href="https://alexthane.com" target="_blank" rel="noopener">Author page · alexthane.com →</a>
+          </div>
           <p class="pub">Mummy Under the Umbrella</p>
         </div>
       </article>
+    </section>
+
+    <section class="radio" id="radio" aria-label="Frosted Pane Radio">
+      <div class="label brass">On the air</div>
+      <div class="set" id="set">
+        <div class="dial">
+          <div class="gauze" aria-hidden="true"></div>
+          <div class="dial-art" id="dial-art"><img src="/assets/days-cover.jpg" alt=""></div>
+          <div class="dial-text">
+            <p class="station"><span class="dot"></span><span id="status">Frosted Pane Radio · off the air</span></p>
+            <h3 id="now-title">Days</h3>
+            <p class="now-sub" id="now-sub">Alex Thane · Chapters 1–4, dramatized</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="tune" id="tune" type="button" aria-pressed="false"><span class="tune-ico" aria-hidden="true"></span><span id="tune-label">Tune in</span></button>
+          <div class="track">
+            <div class="bar" id="bar" role="progressbar" aria-label="Position in this excerpt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fill"></span></div>
+            <div class="times"><span id="t-now">0:00</span><span id="t-len">19:46</span></div>
+          </div>
+          <button class="live" id="live" type="button" hidden>Back to live</button>
+          <a class="popout" id="popout" href="/radio/player.html" target="fppradio">Pop out ↗</a>
+        </div>
+        <ol class="playlist" id="playlist" aria-label="In rotation"></ol>
+        <audio id="audio" preload="none"></audio>
+      </div>
+      <p class="footnote">The radio is always playing. Tune in and you'll land wherever the broadcast is right now, or press Listen on a book to hear its excerpt from the top.</p>
     </section>
 
     <section>
@@ -186,6 +300,87 @@
     <a class="parent" href="https://mummyundertheumbrella.com/">A Mummy Under the Umbrella company</a>
   </div>
 </main>
+<script>
+{
+  // Frosted Pane Radio. The rotation plays in this order, for everyone at once.
+  // To add a title: add its excerpt to /radio/, a row here (exact length in seconds), and a Listen button with the next data-i on its book.
+  const BOOKS = [
+    { id:'days', title:'Days', author:'Alex Thane', excerpt:'Chapters 1–4, dramatized', src:'/radio/days-ch1-4.mp3', len:1186.8, cover:'/assets/days-cover.jpg' }
+  ];
+  const NAME = 'Frosted Pane Radio';
+  const EPOCH = Date.UTC(2026, 11, 1, 0, 0, 0);
+  const $ = id => document.getElementById(id);
+  const audio = $('audio'), set = $('set'), tune = $('tune'), live = $('live');
+  let mode = 'off', cur = 0;   // mode: off | live | book
+  const total = () => BOOKS.reduce((s,b) => s + b.len, 0);
+  function onAir(){ let t = ((Date.now() - EPOCH) / 1000) % total(); for (let i = 0; i < BOOKS.length; i++){ if (t < BOOKS[i].len) return { i, t }; t -= BOOKS[i].len; } return { i:0, t:0 }; }
+  const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  $('playlist').innerHTML = BOOKS.map((b,i) => `<li><button class="pl-item" type="button" data-i="${i}"><span class="pl-title"><em>${esc(b.title)}</em> · ${esc(b.excerpt)}</span><span class="pl-meta">${esc(b.author)} · ${fmt(b.len)}</span></button></li>`).join('') +
+    `<li class="pl-open">More titles join the rotation as they're published.</li>`;
+
+  function load(i){ if (audio.dataset.i !== String(i) || !audio.src){ audio.src = BOOKS[i].src; audio.dataset.i = i; } }
+  async function play(i, t, m){
+    mode = m; cur = i; load(i);
+    try {
+      if (audio.readyState < 1) await new Promise(r => audio.addEventListener('loadedmetadata', r, { once:true }));
+      audio.currentTime = Math.min(t, (audio.duration || BOOKS[i].len) - 0.5);
+      await audio.play();
+    } catch(e){ mode = 'off'; $('status').textContent = 'Press Tune in to play'; }
+    render();
+  }
+  const goLive = () => { const a = onAir(); play(a.i, a.t, 'live'); };
+  function setBar(p){ $('fill').style.width = (Math.min(1,p)*100).toFixed(2) + '%'; $('bar').setAttribute('aria-valuenow', Math.round(p*100)); }
+
+  function render(){
+    const on = mode !== 'off' && !audio.paused, air = onAir(), shown = on ? cur : air.i, b = BOOKS[shown];
+    set.classList.toggle('on', on);
+    tune.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('tune-label').textContent = on ? 'Turn off' : 'Tune in';
+    $('status').textContent = NAME + ' · ' + (mode === 'live' && on ? 'live' : mode === 'book' && on ? 'excerpt from the top' : 'off the air');
+    if ($('dial-art').dataset.i != shown){ $('dial-art').dataset.i = shown; $('dial-art').innerHTML = `<img src="${b.cover}" alt="">`; }
+    $('now-title').textContent = b.title;
+    $('now-sub').textContent = b.author + ' · ' + b.excerpt;
+    $('t-len').textContent = fmt(b.len);
+    if (!on){ $('t-now').textContent = fmt(air.t); setBar(air.t / BOOKS[air.i].len); }
+    live.hidden = !(mode === 'book' && on);
+    document.querySelectorAll('.pl-item').forEach(el => { const i = +el.dataset.i; el.dataset.state = (on && mode === 'book' && i === cur) ? 'you' : (i === air.i ? 'air' : ''); });
+    document.querySelectorAll('.listen').forEach(el => { const i = +el.dataset.i, mine = on && mode === 'book' && i === cur; el.setAttribute('aria-pressed', mine ? 'true' : 'false'); el.textContent = mine ? 'Playing the excerpt' : 'Listen to the excerpt'; });
+    document.querySelectorAll('[data-air]').forEach(el => { el.hidden = +el.dataset.air !== air.i; });
+    BOOKS.forEach((x,i) => { const el = $('book-' + x.id); if (el) el.classList.toggle('airing', i === air.i); });
+    const ab = BOOKS[air.i];
+    $('ticker').textContent = 'Now playing on ' + NAME + ' · ' + ab.title + ' by ' + ab.author + ' · ' + ab.excerpt + ' · ' + fmt(ab.len - air.t) + ' left in this excerpt';
+  }
+
+  audio.addEventListener('timeupdate', () => { if (mode === 'off') return; $('t-now').textContent = fmt(audio.currentTime); setBar(audio.currentTime / (audio.duration || BOOKS[cur].len)); });
+  audio.addEventListener('pause', render);
+  audio.addEventListener('play', render);
+  audio.addEventListener('ended', () => {
+    if (mode === 'live') play((cur + 1) % BOOKS.length, 0, 'live');   // the station hands off to the next title
+    else if (mode === 'book') goLive();                               // an excerpt ends, back to the broadcast
+  });
+  tune.addEventListener('click', () => { if (mode !== 'off' && !audio.paused){ audio.pause(); mode = 'off'; render(); } else goLive(); });
+  live.addEventListener('click', goLive);
+  document.addEventListener('click', e => {
+    const l = e.target.closest('.listen, .pl-item'); if (!l) return;
+    const i = +l.dataset.i;
+    if (l.classList.contains('listen') && mode === 'book' && cur === i && !audio.paused){ goLive(); return; }
+    play(i, 0, 'book');
+    if (l.classList.contains('listen')) $('radio').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block:'start' });
+  });
+  $('strip').addEventListener('click', e => { e.preventDefault(); $('radio').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block:'start' }); tune.focus({ preventScroll:true }); });
+  $('popout').addEventListener('click', e => {
+    const url = '/radio/player.html?m=' + (mode === 'book' ? 'book' : 'live') + '&i=' + cur + '&t=' + Math.floor(audio.currentTime || 0);
+    audio.pause(); mode = 'off'; render();
+    const w = window.open(url, 'fppradio', 'popup,width=420,height=700');
+    if (w) e.preventDefault(); else e.currentTarget.href = url;
+  });
+  render();
+  setInterval(render, 1000);
+}
+</script>
 <script src="https://mummyundertheumbrella.com/visit.js" defer></script>
 </body>
 </html>
