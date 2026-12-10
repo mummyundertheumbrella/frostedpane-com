@@ -257,7 +257,7 @@
           <div class="gauze" aria-hidden="true"></div>
           <div class="dial-art" id="dial-art"><img src="/assets/days-cover.jpg" alt=""></div>
           <div class="dial-text">
-            <p class="station"><span class="dot"></span><span id="status">Frosted Pane Radio · off the air</span></p>
+            <p class="station"><span class="dot"></span><span id="status">Frosted Pane Radio · press Tune in</span></p>
             <h3 id="now-title">Days</h3>
             <p class="now-sub" id="now-sub">Alex Thane · Chapters 1–4, dramatized</p>
           </div>
@@ -341,7 +341,7 @@
     set.classList.toggle('on', on);
     tune.setAttribute('aria-pressed', on ? 'true' : 'false');
     $('tune-label').textContent = on ? 'Turn off' : 'Tune in';
-    $('status').textContent = NAME + ' · ' + (mode === 'live' && on ? 'live' : mode === 'book' && on ? 'excerpt from the top' : 'off the air');
+    $('status').textContent = NAME + ' · ' + (mode === 'live' && on ? 'live' : mode === 'book' && on ? 'excerpt from the top' : 'press Tune in');
     if ($('dial-art').dataset.i != shown){ $('dial-art').dataset.i = shown; $('dial-art').innerHTML = `<img src="${b.cover}" alt="">`; }
     $('now-title').textContent = b.title;
     $('now-sub').textContent = b.author + ' · ' + b.excerpt;
