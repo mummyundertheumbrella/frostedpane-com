@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News — Frosted Pane Press</title>
+<meta name="description" content="Book-industry news for independent authors: short summaries with a link to every source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;700&family=Karla:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /*
+    Division news page — built on the division resources page template.
+    Per-division values live in :root (tint, art bg) and in the two image
+    files (scene.jpg = 2:1 scene, shelf.webp = repeating border strip).
+  */
+  :root{
+    --tint:#7A2010;
+    --artbg:#1E0805;
+    --ink:#FFF6E8;
+    --ink-dim:rgba(255,246,232,0.78);
+    --ink-faint:rgba(255,246,232,0.52);
+    --rule:rgba(255,246,232,0.18);
+    --rule-strong:rgba(255,246,232,0.45);
+    --brass:#D9A441;
+    --display:Eczar,Georgia,serif;
+    --body:Karla,system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --scene-h:42.4vw;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:var(--artbg); color:var(--ink); }
+  body{ font-family:var(--body); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; }
+
+  /* Page art: 2:1 scene pinned at the top, fading into the bookshelf border,
+     which repeats down the left side however long the page grows. */
+  .page{ position:relative; isolation:isolate; min-height:100vh; overflow:hidden;
+    background:
+      linear-gradient(rgba(0,0,0,0.22),rgba(0,0,0,0.22)),
+      linear-gradient(to bottom, var(--artbg) calc(var(--scene-h) - 1vw), transparent calc(var(--scene-h) + 1px)),
+      url('/resources/shelf.webp') left 35.2vw / 30% auto repeat-y,
+      var(--artbg); }
+  .page::before{ content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:url('/resources/scene.jpg') left top / 100% auto no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,#000 calc(var(--scene-h)*0.72),transparent var(--scene-h));
+            mask-image:linear-gradient(to bottom,#000 calc(var(--scene-h)*0.72),transparent var(--scene-h)); }
+  .page::after{ content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:
+      linear-gradient(to left, rgba(18,10,8,0.9) 0%, rgba(18,10,8,0.72) 42%, rgba(18,10,8,0.12) 72%, transparent 100%),
+      linear-gradient(color-mix(in srgb, var(--tint) 18%, transparent), color-mix(in srgb, var(--tint) 18%, transparent)); }
+
+  .wrap{ position:relative; max-width:600px; margin-left:auto; margin-right:clamp(20px,6vw,96px); padding:clamp(48px,7vw,96px) 0 80px; }
+
+  .eyebrow{ font-family:var(--body); font-weight:500; font-size:13px; letter-spacing:0.34em; text-transform:uppercase; color:var(--ink-dim); }
+  h1{ font-family:var(--display); font-weight:700; font-size:clamp(44px,6vw,76px); line-height:0.95; margin:14px 0 22px; }
+  .quote{ margin:0 0 30px; max-width:36ch; }
+  .quote blockquote{ margin:0; }
+  .quote p{ font-family:var(--display); font-weight:500; font-style:italic; font-size:18px; line-height:1.5; color:#E9977F; margin:0; }
+  .quote figcaption{ margin-top:8px; font-family:var(--mono); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:color-mix(in srgb, #E9977F 55%, var(--ink-faint)); }
+  .lede{ font-size:17px; color:var(--ink-dim); max-width:46ch; margin:0 0 56px; }
+
+  .label{ display:flex; align-items:center; gap:12px; font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 18px; }
+  .label::after{ content:''; flex:1; height:1px; background:var(--rule); }
+  .label.brass{ color:var(--brass); }
+  section{ margin:0 0 56px; }
+
+  .entry{ padding:20px 0; border-bottom:1px solid var(--rule); }
+  .entry:first-of-type{ padding-top:4px; }
+  .entry h3{ font-family:var(--display); font-weight:500; font-size:22px; margin:0 0 4px; }
+  .entry h3 a{ text-decoration:none; border-bottom:1px solid var(--rule-strong); }
+  .entry h3 a:hover{ border-bottom-color:var(--ink); }
+  .byline{ font-size:13px; color:var(--ink-faint); margin:0 0 8px; }
+  .desc{ font-size:15.5px; color:var(--ink-dim); margin:0; }
+  .credit{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; color:var(--ink-faint); margin:10px 0 0; }
+  .credit a{ color:var(--ink-dim); text-decoration:none; border-bottom:1px solid var(--rule-strong); }
+
+  /* Contributors: profile cards. Photo optional; initials stand in. */
+  .people{ display:grid; gap:16px; }
+  .person{ display:flex; gap:18px; align-items:flex-start; padding:18px; border:1px solid var(--rule); border-radius:4px; background:rgba(20,10,8,0.45); }
+  .avatar{ flex:0 0 72px; width:72px; height:72px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center;
+    background:color-mix(in srgb, var(--tint) 70%, #000); border:1px solid var(--rule-strong); font-family:var(--display); font-size:24px; color:var(--ink); }
+  .avatar img{ width:100%; height:100%; object-fit:cover; }
+  .person h4{ font-family:var(--display); font-weight:500; font-size:19px; margin:0; }
+  .person .handle{ font-family:var(--mono); font-size:12px; color:var(--ink-faint); }
+  .person .bio{ font-size:14.5px; color:var(--ink-dim); margin:6px 0 8px; }
+  .person .links{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; }
+  .person .links a{ text-decoration:none; border-bottom:1px solid var(--rule-strong); color:var(--ink-dim); }
+  .person.open{ border-style:dashed; background:transparent; }
+  .person.open .avatar{ background:transparent; border-style:dashed; color:var(--ink-faint); font-size:28px; }
+  .person.open .avatar img{ object-fit:contain; padding:6px; }
+  .person.open h4{ color:var(--ink-dim); }
+
+  .slot{ padding:16px 18px; border:1px dashed var(--rule-strong); border-radius:4px; color:var(--ink-faint); font-style:italic; font-size:14.5px; margin:0 0 10px; }
+
+  .help p{ font-size:15.5px; color:var(--ink-dim); margin:0 0 14px; max-width:46ch; }
+  .pill{ display:inline-flex; align-items:center; padding:12px 20px; border:1.5px solid rgba(255,246,232,0.5); border-radius:999px; font-size:15px; letter-spacing:0.02em; text-decoration:none; transition:border-color 150ms, background 150ms; }
+  .pill:hover{ border-color:var(--ink); background:rgba(255,246,232,0.1); }
+
+  .fine{ font-size:12.5px; color:var(--ink-faint); max-width:52ch; border-top:1px solid var(--rule); padding-top:20px; margin:0; }
+  .home{ display:inline-block; margin-top:22px; font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-faint); text-decoration:none; }
+  .home:hover{ color:var(--ink); }
+
+  .parent{ display:block; margin-top:10px; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); text-decoration:none; }
+  .parent:hover{ color:var(--ink); }
+  /* Phones: scene becomes a band across the top, text runs below it. */
+  @media (max-width:819px){
+    .page{ background:var(--artbg); }
+    .page::before{ bottom:auto; height:50vw; background-size:cover; background-position:left center; -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent); mask-image:linear-gradient(to bottom,#000 70%,transparent); }
+    .page::after{ display:none; }
+    .wrap{ margin:0; max-width:none; padding:calc(50vw + 12px) 20px 64px; }
+  }
+</style>
+<style>
+/* Mascot action shots */
+.craft-mascot{ float:right; width:190px; height:auto; margin:0 0 12px 20px; }
+.person.open .open-mascot{ flex:0 0 88px; width:88px; height:auto; align-self:center; }
+.slot.slot-row{ display:flex; align-items:center; gap:16px; }
+.slot.slot-row .slot-mascot{ flex:0 0 auto; width:84px; height:auto; }
+@media (max-width:600px){ .craft-mascot{ width:120px; } .person.open .open-mascot{ flex-basis:64px; width:64px; } .slot.slot-row .slot-mascot{ width:60px; } }
+</style>
+<style>
+/* Four sections, each marked by a thin line in one Frosted Pane shade:
+   Resources = Pumpkin, Step-by-step = Scarlet, Tips = Vermillion, Contributors = Burnt Orange. */
+:root{ --s1:#FF7518; --s2:#FF2400; --s3:#E34234; --s4:#CC5500; }
+section.sec-resources{ --sc:var(--s1); } section.sec-guides{ --sc:var(--s2); } section.sec-tips{ --sc:var(--s3); } section.sec-contrib{ --sc:var(--s4); }
+section.sec{ border-left:2px solid var(--sc); padding-left:16px; }
+section.sec > .label::after{ background:var(--sc); }
+.tip{ margin:0; padding:2px 0 2px 16px; border-left:2px solid var(--rule); }
+.tip p{ margin:0; font-family:var(--display); font-style:italic; font-size:17px; line-height:1.5; color:var(--ink); max-width:58ch; }
+/* Key: a small number on a tip matches the same number beside its contributor. */
+sup.key{ font-family:var(--mono); font-style:normal; font-size:11px; line-height:0; color:var(--s3); margin-left:3px; vertical-align:super; }
+.person h4 sup.key{ margin:0 6px 0 0; vertical-align:baseline; font-size:12px; }
+</style>
+<style>
+/* News: topic sections use the same Frosted Pane shades as the Resources page.
+   Printing & distribution = Pumpkin, Tools & services = Scarlet, Scams & warnings = Vermillion, Rights & copyright = Burnt Orange.
+   Newest story first in each section. Each blurb is written by us; the headline links to the source. */
+section.sec-print{ --sc:var(--s1); } section.sec-tools{ --sc:var(--s2); } section.sec-scams{ --sc:var(--s3); } section.sec-rights{ --sc:var(--s4); }
+.entry .byline time{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; }
+.news-mascot{ float:right; width:170px; height:auto; margin:0 0 12px 20px; }
+@media (max-width:600px){ .news-mascot{ width:110px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="wrap">
+    <div class="eyebrow">Frosted Pane Press</div>
+    <img class="news-mascot" src="/assets/mascot/mascot-letter.webp?v=20261130" alt="The Mummy Under the Umbrella mascot happily reading a letter" width="170" decoding="async">
+    <h1>News</h1>
+    <figure class="quote">
+      <blockquote><p>Something there is that doesn’t love a wall.</p></blockquote>
+      <figcaption>Robert Frost</figcaption>
+    </figure>
+    <p class="lede">Book-industry news that independent authors should hear about. We write each summary ourselves and link to the original, so read the full story there before you act on it.</p>
+
+    <section class="sec sec-print">
+      <div class="label">Printing &amp; distribution</div>
+      <div class="entry">
+        <h3><a href="https://www.ingramcontent.com/news/ingram-industries-explores-the-sale-of-ingram-content-group" target="_blank" rel="noopener">Ingram, the company behind IngramSpark, is exploring a sale</a></h3>
+        <p class="byline">Ingram Content Group · <time datetime="2026-12-02">Dec 2, 2026</time></p>
+        <p class="desc">Ingram Industries says it is exploring a sale of Ingram Content Group, the parent of IngramSpark and Lightning Source, and aims to finish the process in the second half of 2027. No buyer has been named, and Ingram says its services, terms and agreements continue as they are today. If you print or distribute through IngramSpark, nothing changes yet, but it&rsquo;s one to watch.</p>
+      </div>
+    </section>
+
+    <section class="sec sec-tools">
+      <div class="label">Tools &amp; services</div>
+      <div class="entry">
+        <h3><a href="https://insights.bookbub.com/free-author-website-newsletter/" target="_blank" rel="noopener">BookBub opens a free plan for author websites</a></h3>
+        <p class="byline">BookBub · <time datetime="2026-12-08">Dec 8, 2026</time></p>
+        <p class="desc">Any author can now build a website or start a newsletter on BookBub&rsquo;s Author Websites service for free, with no credit card. The free plan covers basic templates, a signup form and up to 1,000 emails a month; series pages, press kits and connections to email services stay on the paid Pro plan.</p>
+      </div>
+      <div class="entry">
+        <h3><a href="https://insights.netgalley.com/netgalley-expands-audiobook-opportunities-for-authors-and-publishers/" target="_blank" rel="noopener">NetGalley adds audiobook listings you can buy one title at a time</a></h3>
+        <p class="byline">NetGalley · <time datetime="2026-12-08">Dec 8, 2026</time></p>
+        <p class="desc">NetGalley&rsquo;s pay-per-title service now covers audiobooks: a six-month audiobook listing, or a bundle with a six-month review copy listing plus three months for the audiobook. NetGalley says it&rsquo;s aimed at independent authors and small publishers. The announcement gives no prices, so you&rsquo;d need to ask NetGalley.</p>
+      </div>
+    </section>
+
+    <section class="sec sec-scams">
+      <div class="label">Scams &amp; warnings</div>
+      <div class="entry">
+        <h3><a href="https://writerbeware.blog/2026/12/04/predatory-award-programs-dana-award-and-writers-choice-cup/" target="_blank" rel="noopener">Two book awards Writer Beware calls predatory</a></h3>
+        <p class="byline">Writer Beware · <time datetime="2026-12-04">Dec 4, 2026</time></p>
+        <p class="desc">Writer Beware warns about two award programs that recruit authors by email: the Dana Awards, with $79 to $99 entry fees and no named judges, and the Writers&rsquo; Choice Cup, which requires a $99 membership. Its warning signs include unsolicited invitations, big fees, dozens of categories, unnamed judges, and prizes that amount to a badge or a listing on the sponsor&rsquo;s own site.</p>
+      </div>
+      <div class="entry">
+        <h3><a href="https://writerbeware.blog/2026/11/13/the-editor-impersonation-scam-from-solicitation-to-source/" target="_blank" rel="noopener">The fake-editor scam Writer Beware hears about most</a></h3>
+        <p class="byline">Writer Beware · <time datetime="2026-11-13">Nov 13, 2026</time></p>
+        <p class="desc">Scammers pose as real editors, praise your book and ask for the manuscript, then hand you to a &ldquo;literary agent&rdquo; they also control, who sells you a rewrite. Writer Beware says it&rsquo;s the scam reported to it most often. Signs include Gmail addresses, misspelled publisher names, and requests to pay by wire transfer to someone else&rsquo;s account.</p>
+      </div>
+    </section>
+
+    <section class="help">
+      <div class="label">Send us news</div>
+      <p>Know of news independent authors should hear about? Send it our way.</p>
+      <a class="pill" href="https://mummyundertheumbrella.com/contact.html?to=books">Send a message</a>
+    </section>
+
+    <p class="fine">Summaries are ours; the stories belong to their publishers. Linking to a story is not an endorsement of its source.</p>
+    <a class="home" href="/resources/" style="margin-right:18px">Resources →</a>
+    <a class="home" href="/">← Frosted Pane Press</a>
+    <a class="parent" href="https://mummyundertheumbrella.com/">A Mummy Under the Umbrella company</a>
+  </div>
+</main>
+<script>
+/* Rotating quote: one is picked at random on each visit. All are public domain. */
+(function(){
+  var Q = [["Something there is that doesn’t love a wall.", "Robert Frost"], ["Write while the heat is in you.", "Henry David Thoreau"], ["I declare after all there is no enjoyment like reading!", "Jane Austen"], ["Gehen Sie in sich.", "Rainer Maria Rilke"], ["The difference between the almost right word and the right word is really a large matter—it’s the difference between the lightning-bug and the lightning.", "Mark Twain"], ["A good book is the precious life-blood of a master spirit.", "John Milton"], ["Books are the quietest and most constant of friends.", "Charles W. Eliot"], ["Words are, of course, the most powerful drug used by mankind.", "Rudyard Kipling"], ["Le style est l’homme même.", "Buffon"], ["There is no such thing as a moral or an immoral book. Books are well written, or badly written. That is all.", "Oscar Wilde"], ["“Classic.” A book which people praise and don’t read.", "Mark Twain"], ["Books are the treasured wealth of the world and the fit inheritance of generations and nations.", "Henry David Thoreau"]];
+  var fig = document.querySelector('figure.quote'); if (!fig) return;
+  var key = 'mummy-quote-books', last = -1, i;
+  try { last = parseInt(localStorage.getItem(key), 10); } catch (e) {}
+  do { i = Math.floor(Math.random() * Q.length); }
+  while (Q.length > 1 && i === last);
+  try { localStorage.setItem(key, String(i)); } catch (e) {}
+  var pick = Q[i];
+  fig.querySelector('p').textContent = pick[0];
+  var cap = fig.querySelector('figcaption'), a = document.createElement('a');
+  a.href = '/resources/quotes/'; a.textContent = pick[1]; a.style.color = 'inherit';
+  cap.textContent = ''; cap.appendChild(a);
+})();
+</script>
+<script src="https://mummyundertheumbrella.com/visit.js" defer></script>
+</body>
+</html>
