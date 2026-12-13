@@ -119,6 +119,19 @@
 .slot.slot-row .slot-mascot{ flex:0 0 auto; width:84px; height:auto; }
 @media (max-width:600px){ .craft-mascot{ width:120px; } .person.open .open-mascot{ flex-basis:64px; width:64px; } .slot.slot-row .slot-mascot{ width:60px; } }
 </style>
+<style>
+/* Four sections, each marked by a thin line in one Frosted Pane shade:
+   Resources = Pumpkin, Step-by-step = Scarlet, Tips = Vermillion, Contributors = Burnt Orange. */
+:root{ --s1:#FF7518; --s2:#FF2400; --s3:#E34234; --s4:#CC5500; }
+section.sec-resources{ --sc:var(--s1); } section.sec-guides{ --sc:var(--s2); } section.sec-tips{ --sc:var(--s3); } section.sec-contrib{ --sc:var(--s4); }
+section.sec{ border-left:2px solid var(--sc); padding-left:16px; }
+section.sec > .label::after{ background:var(--sc); }
+.tip{ margin:0; padding:2px 0 2px 16px; border-left:2px solid var(--rule); }
+.tip p{ margin:0; font-family:var(--display); font-style:italic; font-size:17px; line-height:1.5; color:var(--ink); max-width:58ch; }
+/* Key: a small number on a tip matches the same number beside its contributor. */
+sup.key{ font-family:var(--mono); font-style:normal; font-size:11px; line-height:0; color:var(--s3); margin-left:3px; vertical-align:super; }
+.person h4 sup.key{ margin:0 6px 0 0; vertical-align:baseline; font-size:12px; }
+</style>
 </head>
 <body>
 <main class="page">
@@ -130,13 +143,13 @@
       <blockquote><p>Something there is that doesn’t love a wall.</p></blockquote>
       <figcaption>Robert Frost</figcaption>
     </figure>
-    <p class="lede"><strong>Resources for indie artists.</strong> These tools and services are available to you in supporting your art. Each comes with a brief description, but if you have questions about any of them, feel free to reach out. If you've used them and have specific suggestions or complaints about them, let us know.</p>
+    <p class="lede">These tools and services are available to you in supporting your art. Each comes with a brief description, but if you have questions about any of them, feel free to reach out. If you've used them and have specific suggestions or complaints about them, let us know.</p>
 
-    <section>
+    <section class="sec sec-resources">
       <div class="label">Resources</div>
       <div class="entry">
         <h3><a href="https://www.myidentifiers.com" target="_blank" rel="noopener">Bowker</a></h3>
-        <p class="byline">Bowker — ISBN registration &amp; book metadata, U.S.</p>
+        <p class="byline">ISBN registration &amp; book metadata, U.S.</p>
         <p class="desc">The U.S. ISBN agency, and the source record for a title's core metadata — publisher, format, and publication date all originate here before they propagate out to retailers and libraries.</p>
       </div>
       <div class="entry">
@@ -147,17 +160,17 @@
       <div class="entry">
         <h3><a href="https://vellum.pub" target="_blank" rel="noopener">Vellum</a></h3>
         <p class="byline">Vellum Software — ebook &amp; print formatting, macOS only</p>
-        <p class="desc">Turns a manuscript into a clean, professional ebook and print file without touching code — the formatting tool we use for our own titles. Mac only; on Windows, see Atticus below.</p>
+        <p class="desc">Turns a manuscript into a clean, professional ebook and print file without touching code — the formatting tool we use for our own titles. On Windows, see Atticus below.</p>
         <p class="credit">Recommended by <a href="https://www.instagram.com/alexthaneauthor/" target="_blank" rel="noopener">Alex Thane</a></p>
       </div>
       <div class="entry">
         <h3><a href="https://www.atticus.io" target="_blank" rel="noopener">Atticus</a></h3>
-        <p class="byline">Atticus — ebook &amp; print formatting, browser-based (Windows/Mac/Linux)</p>
-        <p class="desc">The closest cross-platform equivalent to Vellum. Runs in the browser, so there's nothing to install, and works the same regardless of your operating system.</p>
+        <p class="byline">ebook &amp; print formatting, browser-based (Windows/Mac/Linux)</p>
+        <p class="desc">The closest cross-platform equivalent to Vellum. Runs in the browser, so there's nothing to install.</p>
       </div>
     </section>
 
-    <section>
+    <section class="sec sec-guides">
       <div class="label">Step-by-step guides</div>
       <div class="entry">
         <h3><a href="https://mummyundertheumbrella.com/guides/bowker-isbn.html">Buy and assign your own ISBN</a></h3>
@@ -177,13 +190,18 @@
       </div>
     </section>
 
-    <section>
+    <section class="sec sec-tips">
+      <div class="label">Tips</div>
+      <blockquote class="tip"><p>Whether you're a plotter or a pantser, you need to know your characters. They might be driven by the plot, but they have to be people that would live your story.<sup class="key" aria-label="Contributor 1">1</sup></p></blockquote>
+    </section>
+
+    <section class="sec sec-contrib">
       <div class="label">Contributors</div>
       <div class="people">
         <div class="person">
           <div class="avatar" aria-hidden="true">AT</div>
           <div>
-            <h4>Alex Thane</h4>
+            <h4><sup class="key" aria-hidden="true">1</sup>Alex Thane</h4>
             <div class="handle">@alexthaneauthor</div>
             <p class="bio">Author of the novel <em>Days</em> and the upcoming <em>Chimera</em>. Writes a blended genre of mystery, suspense, and literary fiction.</p>
             <div class="links"><a href="https://www.instagram.com/alexthaneauthor/" target="_blank" rel="noopener">Instagram</a> · <a href="https://alexthane.com" target="_blank" rel="noopener">alexthane.com</a></div>
@@ -205,13 +223,7 @@
       <div class="slot slot-row"><img class="slot-mascot" src="/assets/mascot/mascot-sign-blank.webp?v=20261130" alt="Mascot holding a blank sign: this sponsor spot is open" width="84" loading="lazy" decoding="async"><p style="margin:0">Sponsors accepted. Sponsored tools are listed as sponsors in their description to avoid confusion. Sponsorship buys placement, never our recommendation.</p></div>
     </section>
 
-    <section class="help">
-      <div class="label">How can we help you?</div>
-      <p>If you have a resource that we haven't listed and you'd like us to include it, send a SASE with your name&hellip; not really. Just click the email link and send it along.</p>
-      <a class="pill" href="https://mummyundertheumbrella.com/contact.html?to=books">Send a message</a>
-    </section>
-
-    <p class="fine">Listings are recommendations from working writers, not endorsements or guarantees. Sponsors are always labeled. We may edit or remove any listing at any time.</p>
+    <p class="fine">Listings are recommendations from working writers, not endorsements or guarantees. We may edit or remove any listing at any time.</p>
     <a class="home" href="/">← Frosted Pane Press</a>
     <a class="parent" href="https://mummyundertheumbrella.com/">A Mummy Under the Umbrella company</a>
   </div>
