@@ -178,11 +178,22 @@
   .top p{ margin:0; font-family:var(--display); font-weight:500; font-size:18px; }
   .strip{ position:static; }
 </style>
+<style>
+/* Mascot art links back to Mummy Under the Umbrella */
+.mascot-home img{ transition:transform .2s ease; }
+.mascot-home:hover img{ transform:translateY(-3px); }
+.mascot-home:focus-visible{ outline:none; }
+.mascot-home:focus-visible img{ outline:2px solid currentColor; outline-offset:4px; border-radius:6px; }
+.mascot-home.mh-block{ display:block; width:fit-content; line-height:0; }
+.mascot-home.mh-flex{ flex:0 0 auto !important; align-self:center; line-height:0; }
+.mascot-home:has(> img[hidden]){ display:none; }
+@media (prefers-reduced-motion:reduce){ .mascot-home img{ transition:none; } .mascot-home:hover img{ transform:none; } }
+</style>
 </head>
 <body>
 <div class="strip" id="strip" role="status"><span class="tag"><i aria-hidden="true"></i>On air</span><span class="ticker"><span id="ticker"></span></span></div>
 <div class="pbody">
-  <div class="top"><img src="/assets/frosted-pane-press.png" alt=""><p id="pname">Frosted Pane Radio</p></div>
+  <div class="top"><a class="mascot-home mh-flex" href="https://mummyundertheumbrella.com/" target="_blank" rel="noopener" aria-label="Visit Mummy Under the Umbrella" title="Visit Mummy Under the Umbrella"><img src="/assets/frosted-pane-press.png" alt=""></a><p id="pname">Frosted Pane Radio</p></div>
   <div class="set" id="set">
     <div class="dial">
       <div class="gauze" aria-hidden="true"></div>

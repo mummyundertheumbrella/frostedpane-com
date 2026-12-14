@@ -213,6 +213,17 @@
     .ticker span{ animation:none; padding-left:0; }
   }
 </style>
+<style>
+/* Mascot art links back to Mummy Under the Umbrella */
+.mascot-home img{ transition:transform .2s ease; }
+.mascot-home:hover img{ transform:translateY(-3px); }
+.mascot-home:focus-visible{ outline:none; }
+.mascot-home:focus-visible img{ outline:2px solid currentColor; outline-offset:4px; border-radius:6px; }
+.mascot-home.mh-block{ display:block; width:fit-content; line-height:0; }
+.mascot-home.mh-flex{ flex:0 0 auto !important; align-self:center; line-height:0; }
+.mascot-home:has(> img[hidden]){ display:none; }
+@media (prefers-reduced-motion:reduce){ .mascot-home img{ transition:none; } .mascot-home:hover img{ transform:none; } }
+</style>
 </head>
 <body>
 <a class="strip" id="strip" href="#radio" aria-label="On the air now. Go to Frosted Pane Radio">
@@ -222,7 +233,7 @@
 </a>
 <main class="page">
   <div class="wrap">
-    <img class="logo" src="/assets/frosted-pane-press.png" alt="">
+    <a class="mascot-home mh-block" href="https://mummyundertheumbrella.com/" aria-label="Visit Mummy Under the Umbrella" title="Visit Mummy Under the Umbrella"><img class="logo" src="/assets/frosted-pane-press.png" alt=""></a>
     <div class="eyebrow">Frosted Pane Press</div>
     <h1>The Bookshelf</h1>
     <p class="lede">Books are published under two imprints: Mummy Under the Umbrella and Frosted Pane Press; both can be found here.</p>

@@ -141,12 +141,23 @@ section.sec-print{ --sc:var(--s1); } section.sec-tools{ --sc:var(--s2); } sectio
 .news-mascot{ float:right; width:170px; height:auto; margin:0 0 12px 20px; }
 @media (max-width:600px){ .news-mascot{ width:110px; } }
 </style>
+<style>
+/* Mascot art links back to Mummy Under the Umbrella */
+.mascot-home img{ transition:transform .2s ease; }
+.mascot-home:hover img{ transform:translateY(-3px); }
+.mascot-home:focus-visible{ outline:none; }
+.mascot-home:focus-visible img{ outline:2px solid currentColor; outline-offset:4px; border-radius:6px; }
+.mascot-home.mh-block{ display:block; width:fit-content; line-height:0; }
+.mascot-home.mh-flex{ flex:0 0 auto !important; align-self:center; line-height:0; }
+.mascot-home:has(> img[hidden]){ display:none; }
+@media (prefers-reduced-motion:reduce){ .mascot-home img{ transition:none; } .mascot-home:hover img{ transform:none; } }
+</style>
 </head>
 <body>
 <main class="page">
   <div class="wrap">
     <div class="eyebrow">Frosted Pane Press</div>
-    <img class="news-mascot" src="/assets/mascot/mascot-letter.webp?v=20261130" alt="The Mummy Under the Umbrella mascot happily reading a letter" width="170" decoding="async">
+    <a class="mascot-home" href="https://mummyundertheumbrella.com/" aria-label="Visit Mummy Under the Umbrella" title="Visit Mummy Under the Umbrella"><img class="news-mascot" src="/assets/mascot/mascot-letter.webp?v=20261130" alt="The Mummy Under the Umbrella mascot happily reading a letter" width="170" decoding="async"></a>
     <h1>News</h1>
     <figure class="quote">
       <blockquote><p>Something there is that doesn’t love a wall.</p></blockquote>
