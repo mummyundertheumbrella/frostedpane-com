@@ -158,6 +158,11 @@ section.sec-print{ --sc:var(--s1); } section.sec-tools{ --sc:var(--s2); } sectio
 .tags{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 0; padding:0; list-style:none; }
 .tags li{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-dim); border:1px solid var(--sc, var(--rule-strong)); border-radius:999px; padding:2px 9px; }
 </style>
+<style>
+/* "New today" dot: shown only on the day a story is added (New York time) */
+.new-dot{ position:relative; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--sc, var(--ink)); box-shadow:0 0 0 3px color-mix(in srgb, var(--sc, var(--ink)) 24%, transparent); margin:0 11px 0 2px; vertical-align:0.2em; }
+.new-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
 </head>
 <body>
 <main class="page">
@@ -173,7 +178,7 @@ section.sec-print{ --sc:var(--s1); } section.sec-tools{ --sc:var(--s2); } sectio
 
     <section class="sec sec-print">
       <div class="label">Printing &amp; distribution</div>
-      <div class="entry">
+      <div class="entry" data-added="2026-12-13">
         <h3><a href="https://www.ingramcontent.com/news/ingram-industries-explores-the-sale-of-ingram-content-group" target="_blank" rel="noopener">Ingram, the company behind IngramSpark, is exploring a sale</a></h3>
         <p class="byline">Ingram Content Group · <time datetime="2026-12-02">Dec 2, 2026</time></p>
         <ul class="tags" aria-label="Keywords"><li>IngramSpark</li><li>Distribution</li><li>Company sale</li></ul>
@@ -182,12 +187,12 @@ section.sec-print{ --sc:var(--s1); } section.sec-tools{ --sc:var(--s2); } sectio
 
     <section class="sec sec-tools">
       <div class="label">Tools &amp; services</div>
-      <div class="entry">
+      <div class="entry" data-added="2026-12-13">
         <h3><a href="https://insights.bookbub.com/free-author-website-newsletter/" target="_blank" rel="noopener">BookBub opens a free plan for author websites</a></h3>
         <p class="byline">BookBub · <time datetime="2026-12-08">Dec 8, 2026</time></p>
         <ul class="tags" aria-label="Keywords"><li>Author websites</li><li>Newsletters</li><li>Free tools</li></ul>
       </div>
-      <div class="entry">
+      <div class="entry" data-added="2026-12-13">
         <h3><a href="https://insights.netgalley.com/netgalley-expands-audiobook-opportunities-for-authors-and-publishers/" target="_blank" rel="noopener">NetGalley adds audiobook listings you can buy one title at a time</a></h3>
         <p class="byline">NetGalley · <time datetime="2026-12-08">Dec 8, 2026</time></p>
         <ul class="tags" aria-label="Keywords"><li>Audiobooks</li><li>Reviews</li><li>Marketing</li></ul>
@@ -196,12 +201,12 @@ section.sec-print{ --sc:var(--s1); } section.sec-tools{ --sc:var(--s2); } sectio
 
     <section class="sec sec-scams">
       <div class="label">Scams &amp; warnings</div>
-      <div class="entry">
+      <div class="entry" data-added="2026-12-13">
         <h3><a href="https://writerbeware.blog/2026/12/04/predatory-award-programs-dana-award-and-writers-choice-cup/" target="_blank" rel="noopener">Two book awards Writer Beware calls predatory</a></h3>
         <p class="byline">Writer Beware · <time datetime="2026-12-04">Dec 4, 2026</time></p>
         <ul class="tags" aria-label="Keywords"><li>Scam warning</li><li>Book awards</li><li>Entry fees</li></ul>
       </div>
-      <div class="entry">
+      <div class="entry" data-added="2026-12-13">
         <h3><a href="https://writerbeware.blog/2026/11/13/the-editor-impersonation-scam-from-solicitation-to-source/" target="_blank" rel="noopener">The fake-editor scam Writer Beware hears about most</a></h3>
         <p class="byline">Writer Beware · <time datetime="2026-11-13">Nov 13, 2026</time></p>
         <ul class="tags" aria-label="Keywords"><li>Scam warning</li><li>Fake editors</li><li>Manuscripts</li></ul>
@@ -235,6 +240,19 @@ section.sec-print{ --sc:var(--s1); } section.sec-tools{ --sc:var(--s2); } sectio
   var cap = fig.querySelector('figcaption'), a = document.createElement('a');
   a.href = '/resources/quotes/'; a.textContent = pick[1]; a.style.color = 'inherit';
   cap.textContent = ''; cap.appendChild(a);
+})();
+</script>
+<script>
+/* Marks stories added today (New York time). The dot clears by itself the next day. */
+(function(){
+  var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){ p[x.type]=x.value; });
+  var today=p.year+'-'+p.month+'-'+p.day;
+  document.querySelectorAll('.entry[data-added]').forEach(function(e){
+    var h=e.querySelector('h3'); if(!h || e.getAttribute('data-added')!==today) return;
+    var d=document.createElement('span'); d.className='new-dot'; d.title='New today';
+    d.innerHTML='<span class="new-sr">New today: </span>';
+    h.insertBefore(d,h.firstChild);
+  });
 })();
 </script>
 <script src="https://mummyundertheumbrella.com/visit.js" defer></script>
